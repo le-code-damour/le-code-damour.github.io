@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Data Engineering: a people data platform on BigQuery and dbt · Chris D'Amour</title>
+  <meta name="description" content="An end-to-end people data pipeline: real federal job postings loaded into BigQuery and modeled with dbt as a fictional company's requisitions.">
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #eef0f2;
+      --muted: #a9b0ba;
+      --paper: #12161c;
+      --panel: #1b2230;
+      --line: #2a3344;
+      --accent: #6cc4d2;
+      --hazard: #f2c14e;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    .hazard {
+      height: 14px;
+      background: repeating-linear-gradient(-45deg, var(--hazard) 0 14px, #111 14px 28px);
+    }
+    main { width: min(46rem, 100% - 3rem); margin: 0 auto; padding: 2rem 0 4rem; }
+    a { color: var(--accent); }
+    .back { font-size: 0.9rem; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    .eyebrow {
+      margin: 2rem 0 0.25rem;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--hazard);
+    }
+    h1 { font-size: clamp(1.8rem, 5vw, 2.5rem); line-height: 1.15; margin: 0 0 1rem; letter-spacing: -0.02em; }
+    h2 { font-size: 1.35rem; margin: 2.75rem 0 0.75rem; letter-spacing: -0.01em; }
+    h3 { font-size: 1.05rem; margin: 1.5rem 0 0.25rem; }
+    p, li { color: var(--ink); }
+    .lede { font-size: 1.15rem; color: var(--muted); }
+    .muted { color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--panel); padding: 0.1em 0.35em; border-radius: 4px; }
+
+    .links { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0 0; }
+    .button {
+      display: inline-block;
+      padding: 0.55rem 1rem;
+      border: 1px solid var(--accent);
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .button:hover { background: rgba(108, 196, 210, 0.12); }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+      gap: 0.75rem;
+      margin: 2rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .stats li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 0.9rem 1rem; }
+    .stats b { display: block; font-family: var(--mono); font-size: 1.4rem; color: var(--accent); font-weight: 600; }
+    .stats span { font-size: 0.85rem; color: var(--muted); }
+
+    .callout { background: var(--panel); border-left: 4px solid var(--hazard); border-radius: 4px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+    .callout p { margin: 0.35rem 0; }
+
+    .pipeline { list-style: none; margin: 1rem 0; padding: 0; counter-reset: step; }
+    .pipeline li {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.75rem 1rem 0.75rem 3rem;
+      margin: 0 0 1.6rem;
+    }
+    .pipeline li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0.9rem;
+      top: 0.75rem;
+      font-family: var(--mono);
+      color: var(--hazard);
+      font-weight: 600;
+    }
+    .pipeline li:not(:last-child)::after {
+      content: "↓";
+      position: absolute;
+      left: 50%;
+      bottom: -1.5rem;
+      color: var(--muted);
+    }
+    .pipeline strong { display: block; }
+    .pipeline span { font-size: 0.92rem; color: var(--muted); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0; list-style: none; }
+    .chips li { font-family: var(--mono); font-size: 0.82rem; border: 1px solid var(--line); border-radius: 999px; padding: 0.15rem 0.7rem; }
+
+    table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.92rem; }
+    th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; }
+    td.num { font-family: var(--mono); text-align: right; white-space: nowrap; }
+
+    footer { width: min(46rem, 100% - 3rem); margin: 0 auto; padding: 1.5rem 0 2.5rem; border-top: 1px solid var(--line); font-size: 0.85rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="hazard" aria-hidden="true"></div>
+
+  <main>
+    <a class="back" href="/">&larr; Chris D'Amour</a>
+
+    <p class="eyebrow">Data Engineering · Project 1 · v1</p>
+    <h1>A people data platform on BigQuery and dbt</h1>
+    <p class="lede">Real federal job postings, loaded from a public API into BigQuery and modeled with dbt as the requisitions of a fictional defense engineering company. Version 1 covers ingestion, mapping and a tested requisition star schema; a synthetic workforce comes next.</p>
+
+    <div class="links">
+      <a class="button" href="https://github.com/le-code-damour/people-data-platform">Code on GitHub</a>
+      <a class="button" href="https://github.com/le-code-damour/people-data-platform#model-lineage">Model diagrams</a>
+    </div>
+
+    <ul class="stats" aria-label="Project at a glance">
+      <li><b>327,739</b><span>Navy job postings loaded, 2017–2026</span></li>
+      <li><b>37,895</b><span>requisitions for the fictional company</span></li>
+      <li><b>131</b><span>automated data tests</span></li>
+      <li><b>96%</b><span>less data scanned by a one-quarter query, from partitioning</span></li>
+    </ul>
+
+    <h2>Why this project</h2>
+    <p>People data is hard to share: real HR records are private, and the public datasets are small or overused. I wanted a project with real volume, real mess and real history, so I used something that is public: every job announcement the federal government has posted to USAJOBS. Postings are real; nothing about any real person is used.</p>
+    <div class="callout">
+      <p><strong>Real:</strong> job postings from the USAJOBS Historic JOA API.</p>
+      <p><strong>Synthetic (next release):</strong> candidates, applications, hires, employees and their careers.</p>
+      <p><strong>Fictional:</strong> the company. Four Department of the Navy commands become its business units: Ship Systems, Information Systems, Strategic Programs and Research.</p>
+    </div>
+
+    <h2>How it works</h2>
+    <ol class="pipeline">
+      <li><strong>Ingest (Python)</strong><span>Pulls postings month by month from the public API with paging and retries. Incremental runs resume from the last successful month and re-pull 90 days, because posting statuses change after they open.</span></li>
+      <li><strong>Raw layer (BigQuery)</strong><span>Every posting stored exactly as received (JSON), append-only, partitioned by month. A load log records each window's outcome.</span></li>
+      <li><strong>Staging (dbt)</strong><span>Latest version of each posting from successful loads only, typed and cleaned, with bridge tables for postings that list several locations, hiring paths or job series.</span></li>
+      <li><strong>Mapping seeds (dbt)</strong><span>Version-controlled tables that translate federal concepts into company ones: commands to business units, 195 job series to 57 job families, pay plans and grades to levels L1–L10.</span></li>
+      <li><strong>Requisition star schema (dbt)</strong><span>A requisition fact table (partitioned and clustered) with business unit, job, level, location and date dimensions.</span></li>
+    </ol>
+    <ul class="chips" aria-label="Tools">
+      <li>Python</li><li>BigQuery</li><li>dbt Core</li><li>SQL</li><li>GitHub Actions</li><li>uv</li><li>pytest</li>
+    </ul>
+
+    <h2>Decisions worth explaining</h2>
+
+    <h3>Never trust a load you didn't confirm</h3>
+    <p>Early in the backfill, a network blip made the BigQuery client retry an upload that had already succeeded. The retry failed with "already exists," so the rows landed but the run was logged as failed. I changed loads to use job IDs the pipeline chooses, so a retry finds the original job and reads its real result. Staging also only reads rows from loads the log marks as successful, so a partial load can never leak into the models.</p>
+
+    <h3>The company is a table, not a filter buried in SQL</h3>
+    <p>One mapping table lists the four commands that make up the company; joining to it is the filter. Staging keeps all 327,739 Navy postings, so changing the company is a one-row edit, reviewed like any other code change.</p>
+
+    <h3>Mappings fail loudly</h3>
+    <p>Every mapping table has a coverage test. If the source ever sends a job series, pay grade, clearance or status the mappings don't cover, the build fails instead of quietly dropping rows.</p>
+
+    <h3>Levels from salary data, not guesswork</h3>
+    <p>Only 14% of the company's postings use the familiar General Schedule; most use demonstration-project pay bands with scattered documentation. Instead of guessing, I matched each band's posted salaries to General Schedule grades year by year, labeled every match with a confidence level, and added a test that pay must rise with every level. Large bands matched consistently across all ten years.</p>
+
+    <h3>Checking an assumption before building on it</h3>
+    <p>Two-thirds of postings list a hiring path called "Special authorities," which I expected meant hiring directly from the public. Before relying on that, I read 60 announcements: it actually means preference programs, such as military spouses and veterans, attached to postings for current employees. So postings are classified only as Open or Restricted, and whether a hire is internal or external will be decided per candidate in the next release, where it can be known exactly.</p>
+
+    <h2>What the data showed</h2>
+    <table>
+      <thead><tr><th scope="col">Finding</th><th scope="col">Detail</th></tr></thead>
+      <tbody>
+        <tr><td>The 2025 federal hiring freeze is visible</td><td>Company postings fell from about 4,750 in 2024 to 1,840 in 2025.</td></tr>
+        <tr><td>One unit's completions dropped, not just its volume</td><td>Information Systems filled 90% of requisitions with known outcomes in 2024 and 56% in 2025; the other units stayed at 92–97%.</td></tr>
+        <tr><td>Openings are often blank</td><td>39% of postings give no number of openings (mostly before 2023), so models fill it in and flag it.</td></tr>
+        <tr><td>Some source fields can't be used</td><td>The telework flag is "no" on every historic posting, yet 619 Navy postings are explicitly remote by location.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Quality and automation</h2>
+    <ul>
+      <li>131 dbt data tests, including reconciliations that prove no requisition is dropped or duplicated between layers.</li>
+      <li>Checks on every push with GitHub Actions: linting, Python tests and dbt project validation.</li>
+      <li>The model lineage and entity-relationship diagrams in the repository are generated from the dbt project, and the checks fail if they're out of date.</li>
+      <li>No credentials in the code: local runs use Google Cloud application default credentials.</li>
+    </ul>
+
+    <h2>What's next</h2>
+    <table>
+      <thead><tr><th scope="col">Release</th><th scope="col">Scope</th></tr></thead>
+      <tbody>
+        <tr><td>v1 (this page)</td><td>Ingestion, raw layer, mappings, requisition star schema, tests and docs.</td></tr>
+        <tr><td>v2</td><td>A synthetic workforce generated on the real requisitions: applicant tracking and HR system extracts with planted effects and deliberate data problems, then recruiting funnel and workforce metrics that tests check against the known answers. Adds O*NET occupational skills.</td></tr>
+        <tr><td>v3</td><td>Row- and column-level security (business units; clearance and pay), and a job architecture owned by HR in a Google Sheet, synced with Fivetran.</td></tr>
+      </tbody>
+    </table>
+  </main>
+
+  <footer>
+    <p>Job posting data: USAJOBS Historic JOA API (data.usajobs.gov), public U.S. government data. This project is not affiliated with or endorsed by USAJOBS, the Office of Personnel Management or the Department of the Navy.</p>
+    <p><a href="/">Home</a> · <a href="https://github.com/le-code-damour">GitHub</a></p>
+  </footer>
+</body>
+</html>
