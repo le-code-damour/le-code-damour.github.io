@@ -17,14 +17,18 @@
     /* Hero */
     .hero { padding-top: 16px; }
     .hero h1 { margin: 0; font-weight: 700; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.025em; }
-    .tagline { margin: 14px 0 0; font-size: 22px; color: var(--muted); }
-    .hero-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 40px; margin-top: 20px; }
-    .hero-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-top: 8px; }
+    .tagline { margin: 10px 0 0; font-size: 22px; color: var(--muted); }
+    .hero-row { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 40px; }
+    .hero-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
     .intro { margin: 0; font-size: 18px; color: var(--ink-soft); max-width: 520px; }
     .education { margin: 0; font-size: 16.5px; color: var(--muted); max-width: 520px; }
     .education .label { display: block; margin-bottom: 4px; font-family: var(--font-mono); font-size: 12.5px; color: var(--faint); letter-spacing: 0.04em; }
     .education span:not(.label) { display: block; }
-    .cta-slot { flex: 1 1 auto; display: flex; align-items: center; min-height: 52px; }
+    /* Side by side, the button centers between the education lines and the section divider (48px below the row) */
+    @media (min-width: 1100px) {
+      .hero-row { align-items: stretch; }
+      .cta-slot { flex: 1 1 auto; display: flex; align-items: center; margin: -24px 0 -48px; }
+    }
     .cta {
       display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px;
       border-radius: 999px; background: var(--amber); color: var(--on-color); text-decoration: none;
@@ -37,7 +41,7 @@
     @media (max-width: 420px) { .cta { gap: 8px; padding: 0 16px; font-size: 15px; white-space: nowrap; } }
 
     /* Venn */
-    .venn { flex: 1 1 600px; min-width: 0; max-width: 660px; margin: 0; }
+    .venn { flex: 1 1 600px; min-width: 0; max-width: 660px; margin: 8px 0 0; }
     .venn-canvas { position: relative; width: 100%; aspect-ratio: 540 / 490; }
     .venn-circle { position: absolute; width: 57%; aspect-ratio: 1 / 1; border-radius: 50%; border: 1.5px solid; }
     .venn-circle.people { left: 0; top: 0; border-color: var(--amber); background: rgba(242, 184, 75, 0.08); }
@@ -174,10 +178,12 @@
 
     <main>
       <section class="hero" aria-labelledby="name">
-        <h1 id="name">Chris D'Amour</h1>
-        <p class="tagline">People Analytics and Engineering</p>
         <div class="hero-row">
           <div class="hero-text">
+            <div>
+              <h1 id="name">Chris D'Amour</h1>
+              <p class="tagline">People Analytics and Engineering</p>
+            </div>
             <p class="intro">I'm a people analytics leader grounded in HR business partnering. I help executives and senior leaders turn ambiguous questions into clear analyses, insight products and recommendations, and I engineer the data foundations behind them: dimensional models, pipelines and self-service data products that turn raw HR data into trusted insight. I work closely with leaders, HR teams and engineers.</p>
             <p class="education"><span class="label">EDUCATION</span><span>M.S., Data Science · MBA, Finance</span><span>B.S., Business Management &amp; Human Resources</span></p>
             <div class="cta-slot">
