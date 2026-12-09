@@ -3,94 +3,382 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Christopher D'Amour</title>
-  <meta name="description" content="Christopher D'Amour: people analytics and engineering.">
+  <title>Chris D'Amour · People Analytics and Engineering</title>
+  <meta name="description" content="Chris D'Amour: people analytics leader who also engineers the data foundations behind the analysis. Background, toolbox and projects.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
   <style>
-    :root {
-      color-scheme: dark;
-      --ink: #eef0f2;
-      --muted: #a9b0ba;
-      --paper: #12161c;
-      --panel: #1b2230;
-      --accent: #6cc4d2;
-      --hazard: #f2c14e;
+    h2 { margin: 0 0 8px; font-size: 30px; font-weight: 600; }
+    .section-lede { margin: 0 0 28px; color: var(--muted); }
+    .section { padding: 48px 0; border-top: 1px solid var(--divider); scroll-margin-top: 16px; }
+
+    /* Hero */
+    .hero { padding-top: 16px; }
+    .hero h1 { margin: 0; font-weight: 700; font-size: clamp(40px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.025em; }
+    .tagline { margin: 14px 0 0; font-size: 22px; color: var(--muted); }
+    .hero-row { display: flex; flex-wrap: wrap; align-items: stretch; gap: 40px; margin-top: 20px; }
+    .hero-text { flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; padding-top: 8px; }
+    .intro { margin: 0; font-size: 18px; color: var(--ink-soft); max-width: 520px; }
+    .education { margin: 0; font-size: 16.5px; color: var(--muted); max-width: 520px; }
+    .education .label { display: block; margin-bottom: 4px; font-family: var(--font-mono); font-size: 12.5px; color: var(--faint); letter-spacing: 0.04em; }
+    .education span:not(.label) { display: block; }
+    .cta-slot { flex: 1 1 auto; display: flex; align-items: center; min-height: 52px; }
+    .cta {
+      display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 22px;
+      border-radius: 999px; background: var(--amber); color: var(--on-color); text-decoration: none;
+      font-size: 16px; font-weight: 600; box-shadow: 0 0 0 4px rgba(242, 184, 75, 0.18);
+      transition: box-shadow 0.15s ease;
     }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
-    body {
-      display: grid;
-      grid-template-rows: auto 1fr auto;
-      min-height: 100vh;
-      background: var(--paper);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    .cta:hover { color: var(--on-color); box-shadow: 0 0 0 6px rgba(242, 184, 75, 0.28); }
+    .cta-tag { white-space: nowrap; font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; padding: 3px 8px; border-radius: 999px; background: rgba(11, 16, 21, 0.14); }
+    .cta-arrow { font-size: 18px; }
+    @media (max-width: 420px) { .cta { gap: 8px; padding: 0 16px; font-size: 15px; white-space: nowrap; } }
+
+    /* Venn */
+    .venn { flex: 1 1 600px; min-width: 0; max-width: 660px; margin: 0; }
+    .venn-canvas { position: relative; width: 100%; aspect-ratio: 540 / 490; }
+    .venn-circle { position: absolute; width: 57%; aspect-ratio: 1 / 1; border-radius: 50%; border: 1.5px solid; }
+    .venn-circle.people { left: 0; top: 0; border-color: var(--amber); background: rgba(242, 184, 75, 0.08); }
+    .venn-circle.analytics { right: 0; top: 0; border-color: var(--teal); background: rgba(108, 196, 210, 0.08); }
+    .venn-circle.engineering { left: 21.5%; bottom: 0; border-color: var(--purple); background: rgba(180, 156, 240, 0.08); }
+    .venn-group { position: absolute; transform: translate(-50%, -50%); text-align: center; font-size: 13px; line-height: 1.5; color: var(--ink-soft); }
+    .venn-group h3 { margin: 0 0 8px; font-family: var(--font-head); font-size: 22px; font-weight: 600; }
+    .venn-group ul { margin: 0; padding: 0; list-style: none; }
+    .venn-group.people { left: 22%; top: 29%; width: 31%; }
+    .venn-group.analytics { left: 78%; top: 30%; width: 31%; }
+    .venn-group.engineering { left: 50%; top: 81%; width: 42%; }
+    .venn-group.people h3 { color: var(--amber); }
+    .venn-group.analytics h3 { color: var(--teal); }
+    .venn-group.engineering h3 { color: var(--purple); }
+    .venn-me {
+      position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%);
+      width: 56px; height: 56px; border-radius: 50%; border: 2px dotted var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-head); font-size: 19px; font-weight: 700; color: #fff;
     }
-    .hazard {
-      height: 14px;
-      background: repeating-linear-gradient(-45deg, var(--hazard) 0 14px, #111 14px 28px);
+    .venn-lists { display: none; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 20px; font-size: 15px; color: var(--ink-soft); }
+    .venn-lists h3 { margin: 0 0 4px; font-family: var(--font-head); font-size: 16px; font-weight: 600; }
+    .venn-lists ul { margin: 0; padding: 0; list-style: none; }
+    /* Narrow screens: circles keep their titles; the item lists move below the figure */
+    @media (max-width: 640px) {
+      .venn-group { font-size: 0; }
+      .venn-group h3 { margin: 0; font-size: 17px; }
+      .venn-group ul { display: none; }
+      .venn-group.people, .venn-group.analytics { top: 31%; }
+      .venn-group.engineering { top: 76%; }
+      .venn-me { width: 42px; height: 42px; font-size: 15px; }
+      .venn-lists { display: grid; }
     }
-    main {
-      display: grid;
-      place-items: center;
-      padding: 3rem 1.5rem;
+
+    /* Background */
+    #background { margin-top: 48px; }
+    .phases { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+    .layers { height: 124px; display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; font-family: var(--font-mono); font-size: 11px; font-weight: 500; }
+    .layer { height: 28px; border-radius: 6px; color: var(--on-color); display: flex; align-items: center; padding: 0 10px; }
+    .layer.people { background: var(--amber); }
+    .layer.analytics { background: var(--teal); }
+    .layer.engineering { background: var(--purple); }
+    .layer.ai { background: var(--pink); }
+    .layer.ai-emerging { background: none; border: 1.5px dashed var(--pink); color: var(--pink); }
+    .phase-years { margin-top: 16px; font-family: var(--font-mono); font-size: 12px; color: var(--faint); }
+    .phase h3 { margin: 6px 0 0; font-family: var(--font-body); font-size: 17px; font-weight: 600; }
+    .phase p { margin: 6px 0 0; color: var(--body-muted); font-size: 15px; }
+
+    /* Lifecycle */
+    .lifecycle { position: relative; }
+    .lifecycle::before { content: ""; position: absolute; left: 22px; right: 22px; top: 21px; height: 2px; background: var(--border); }
+    .lifecycle ol { position: relative; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px; }
+    @media (max-width: 900px) {
+      .lifecycle::before { display: none; }
+      .lifecycle ol { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); row-gap: 28px; }
     }
-    .card { width: min(34rem, 100%); }
-    h1 { font-size: clamp(2rem, 6vw, 3rem); margin: 0; letter-spacing: -0.02em; }
-    .tagline { font-size: 1.15rem; color: var(--muted); margin: 0.4rem 0 2.5rem; }
-    .build {
-      background: var(--panel);
-      border: 1px solid #2a3344;
-      border-radius: 8px;
-      padding: 1.25rem 1.25rem 1rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.9rem;
+    .step-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--ground); border: 2px solid var(--teal); display: flex; align-items: center; justify-content: center; color: var(--teal); }
+    .step-name { margin-top: 12px; font-weight: 600; }
+    .step-detail { margin-top: 4px; font-size: 14px; color: var(--body-muted); }
+
+    /* How I work + Toolbox */
+    .work-tools { display: flex; flex-wrap: wrap; gap: 32px; align-items: stretch; }
+    .how { flex: 1 1 380px; min-width: 0; }
+    .how h2, .tools h2 { margin-bottom: 20px; }
+    .how-block { border-top: 1px solid var(--border); padding-top: 16px; }
+    .how-block + .how-block { margin-top: 20px; }
+    .how-title { margin: 0; font-weight: 600; font-size: 17px; }
+    .how-block > p { margin: 4px 0 0; color: var(--body-muted); font-size: 15px; }
+    .principles { margin: 18px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; }
+    .principles li { display: flex; gap: 14px; align-items: flex-start; }
+    .principle-icon { flex: 0 0 36px; width: 36px; height: 36px; border-radius: 9px; border: 1.5px solid; display: flex; align-items: center; justify-content: center; }
+    .principle-icon.compute { border-color: var(--purple); color: var(--purple); }
+    .principle-icon.articulate { border-color: var(--pink); color: var(--pink); }
+    .principle-icon.decide { border-color: var(--amber); color: var(--amber); }
+    .principle-name { font-weight: 600; font-size: 16px; }
+    .principles p { margin: 2px 0 0; color: var(--body-muted); font-size: 15px; }
+
+    .tools { flex: 1.4 1 520px; min-width: 0; display: flex; flex-direction: column; }
+    .tools-card { flex: 1 1 auto; display: flex; flex-direction: column; background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 4px 22px 0; }
+    .tools-card table { flex: 1 1 auto; width: 100%; border-collapse: collapse; }
+    .tools-card th, .tools-card td { border-bottom: 1px solid var(--divider); }
+    .tools-card tr:last-child th, .tools-card tr:last-child td { border-bottom: 0; }
+    .tools-card th { padding: 12px 16px 12px 0; text-align: left; vertical-align: middle; font-weight: 500; font-size: 14px; color: var(--faint); white-space: nowrap; }
+    .tools-card td { padding: 10px 0; }
+    .chip.in-use { border-color: rgba(108, 196, 210, 0.55); background: rgba(108, 196, 210, 0.14); color: #c9eef4; }
+    .chip.planned { border: 1px dashed rgba(108, 196, 210, 0.7); color: #9fd6df; }
+    .chip.in-use::before, .chip.planned::before { content: ""; width: 6px; height: 6px; border-radius: 50%; box-sizing: border-box; }
+    .chip.in-use::before { background: var(--teal); }
+    .chip.planned::before { border: 1.5px solid var(--teal); }
+    .tools-legend { margin: 0 -22px; padding: 12px 22px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); }
+    @media (max-width: 520px) {
+      .tools-card th, .tools-card td { display: block; border-bottom: 0; }
+      .tools-card th { padding: 14px 0 6px; }
+      .tools-card td { padding: 0 0 14px; border-bottom: 1px solid var(--divider); }
+      .tools-card tr:last-child td { border-bottom: 0; }
     }
-    .build-row { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.6rem; }
-    .bar { height: 10px; background: #0d1117; border-radius: 5px; overflow: hidden; }
-    .bar-fill {
-      width: 99%;
-      height: 100%;
-      background: repeating-linear-gradient(-45deg, var(--accent) 0 8px, #4fa3b0 8px 16px);
-      background-size: 22.6px 22.6px;
-      animation: crawl 1s linear infinite;
-    }
-    @keyframes crawl { to { background-position: 22.6px 0; } }
-    @media (prefers-reduced-motion: reduce) { .bar-fill { animation: none; } }
-    .eta { margin: 0.9rem 0 0; color: var(--muted); }
-    .eta strong { color: var(--hazard); font-weight: 600; }
-    footer {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.5rem;
-      padding: 1rem 1.5rem;
-      font-size: 0.8rem;
-      color: var(--muted);
-    }
-    .counter { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .counter b { background: #000; color: #5fd38d; padding: 0 0.3em; letter-spacing: 0.15em; font-weight: 400; }
-    footer a { color: var(--accent); }
+
+    /* Projects */
+    #projects { padding-bottom: 72px; }
+    .project-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 26px; }
+    .project-name a { color: var(--ink); text-decoration: none; }
+    .project-name a:hover { color: var(--teal); }
+    .project-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 12px; }
+    .project-name { margin: 0; font-family: var(--font-head); font-size: 22px; font-weight: 600; }
+    .project-status { font-family: var(--font-mono); font-size: 12px; color: var(--green); }
+    .project-card > p { margin: 6px 0 20px; color: var(--body-muted); font-size: 15px; max-width: 720px; }
+    .flow { display: flex; align-items: stretch; }
+    .flow-step { flex: 1 1 0; border: 1px solid var(--border-strong); border-radius: 10px; padding: 12px 14px; }
+    .flow-step.planned { border-style: dashed; }
+    .flow-label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .flow-name { font-weight: 600; font-size: 15px; }
+    .flow-state { font-family: var(--font-mono); font-size: 12px; }
+    .flow-state.live { color: var(--green); }
+    .flow-state.next { color: var(--amber); }
+    .flow-state.planned { color: var(--faint); }
+    .flow-arrow { flex: 0 0 24px; display: flex; align-items: center; justify-content: center; color: #4a5a6e; }
+    @media (max-width: 860px) { .flow { flex-direction: column; } .flow-arrow { transform: rotate(90deg); } }
+    .project-more { margin-top: 16px; font-size: 15px; color: var(--muted); }
+    .project-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+
   </style>
 </head>
 <body>
-  <div class="hazard" aria-hidden="true"></div>
+  <div class="wrap">
 
-  <main>
-    <div class="card">
-      <h1>Christopher D'Amour</h1>
-      <p class="tagline">People Analytics and Engineering</p>
+    <header class="site-header">
+      <nav class="site-nav" aria-label="Main">
+        <a href="#background">Background</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/le-code-damour">GitHub</a>
+        <a href="https://www.linkedin.com/in/chris-d-amour-5811bb4/">LinkedIn</a>
+      </nav>
+    </header>
 
-      <div class="build" role="status">
-        <div class="build-row"><span>Building website&hellip;</span><span>99%</span></div>
-        <div class="bar" aria-hidden="true"><div class="bar-fill"></div></div>
-        <p class="eta">Estimated launch: <strong>Spring 2019</strong></p>
-      </div>
+    <main>
+      <section class="hero" aria-labelledby="name">
+        <h1 id="name">Chris D'Amour</h1>
+        <p class="tagline">People Analytics and Engineering</p>
+        <div class="hero-row">
+          <div class="hero-text">
+            <p class="intro">I'm a people analytics leader grounded in HR business partnering. I help executives and senior leaders turn ambiguous questions into clear analyses, insight products and recommendations, and I engineer the data foundations behind them: dimensional models, pipelines and self-service data products that turn raw HR data into trusted insight. I work closely with leaders, HR teams and engineers.</p>
+            <p class="education"><span class="label">EDUCATION</span><span>M.S., Data Science · MBA, Finance</span><span>B.S., Business Management &amp; Human Resources</span></p>
+            <div class="cta-slot">
+              <a class="cta" href="#projects"><span class="cta-tag">NOW BUILDING</span>People data platform<span class="cta-arrow" aria-hidden="true">→</span></a>
+            </div>
+          </div>
+
+          <figure class="venn" aria-labelledby="venn-caption">
+            <figcaption id="venn-caption" class="visually-hidden">Three overlapping areas of experience, with me where they meet: People, Analytics, and Data Engineering and AI.</figcaption>
+            <div class="venn-canvas">
+              <div class="venn-circle people" aria-hidden="true"></div>
+              <div class="venn-circle analytics" aria-hidden="true"></div>
+              <div class="venn-circle engineering" aria-hidden="true"></div>
+              <div class="venn-group people">
+                <h3>People</h3>
+                <ul><li>Recruitment &amp; selection</li><li>Compensation &amp; benefits</li><li>Training &amp; development</li><li>Org design</li><li>Mobility</li></ul>
+              </div>
+              <div class="venn-group analytics">
+                <h3>Analytics</h3>
+                <ul><li>Equity analyses</li><li>Recruiting analytics</li><li>Workforce planning</li><li>Statistical modeling</li><li>Insight products</li><li>Storytelling</li></ul>
+              </div>
+              <div class="venn-group engineering">
+                <h3>Data Engineering &amp; AI</h3>
+                <ul><li>Dimensional models</li><li>Pipelines &amp; security</li><li>AI workflows</li></ul>
+              </div>
+              <div class="venn-me" aria-hidden="true">Me</div>
+            </div>
+            <div class="venn-lists" aria-hidden="true">
+              <div><h3 style="color: var(--amber)">People</h3><ul><li>Recruitment &amp; selection</li><li>Compensation &amp; benefits</li><li>Training &amp; development</li><li>Org design</li><li>Mobility</li></ul></div>
+              <div><h3 style="color: var(--teal)">Analytics</h3><ul><li>Equity analyses</li><li>Recruiting analytics</li><li>Workforce planning</li><li>Statistical modeling</li><li>Insight products</li><li>Storytelling</li></ul></div>
+              <div><h3 style="color: var(--purple)">Data Engineering &amp; AI</h3><ul><li>Dimensional models</li><li>Pipelines &amp; security</li><li>AI workflows</li></ul></div>
+            </div>
+          </figure>
+        </div>
+      </section>
+
+      <section id="background" class="section" aria-labelledby="background-title">
+        <h2 id="background-title">Background</h2>
+        <p class="section-lede">Every role added a layer. None replaced the one before.</p>
+        <div class="phases">
+          <article class="phase">
+            <div class="layers" role="img" aria-label="Layers: People">
+              <div class="layer people">People</div>
+            </div>
+            <div class="phase-years">2011 – 2015</div>
+            <h3>HR business partner</h3>
+            <p>Advised executives on hiring, pay, employee relations and org design; the team's go-to for compensation data.</p>
+          </article>
+          <article class="phase">
+            <div class="layers" role="img" aria-label="Layers: People, Analytics, Data engineering">
+              <div class="layer engineering">Data engineering</div>
+              <div class="layer analytics">Analytics</div>
+              <div class="layer people">People</div>
+            </div>
+            <div class="phase-years">2015 – 2022</div>
+            <h3>Building people analytics</h3>
+            <p>Started an analytics function from scratch: the roadmap, the analyses, the products, and the HR warehouse underneath.</p>
+          </article>
+          <article class="phase">
+            <div class="layers" role="img" aria-label="Layers: People, Analytics, Data engineering, plus AI from 2025">
+              <div class="layer ai-emerging">AI · from 2025</div>
+              <div class="layer engineering">Data engineering</div>
+              <div class="layer analytics">Analytics</div>
+              <div class="layer people">People</div>
+            </div>
+            <div class="phase-years">2022 – 2026</div>
+            <h3>Talent data at scale</h3>
+            <p>Launched a global, leader-facing analytics product, led Talent data architecture, and wrote a Generative AI strategy for people data.</p>
+          </article>
+          <article class="phase">
+            <div class="layers" role="img" aria-label="Layers: People, Analytics, Data engineering, AI">
+              <div class="layer ai">AI</div>
+              <div class="layer engineering">Data engineering</div>
+              <div class="layer analytics">Analytics</div>
+              <div class="layer people">People</div>
+            </div>
+            <div class="phase-years">2026 –</div>
+            <h3>Building in public</h3>
+            <p>Open projects on modern tools, so the engineering behind the analytics is visible.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="lifecycle-title">
+        <h2 id="lifecycle-title">Across the employee lifecycle</h2>
+        <p class="section-lede">Questions I've answered, from workforce plan to last day.</p>
+        <div class="lifecycle">
+          <ol>
+            <li>
+              <div class="step-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg></div>
+              <div class="step-name">Plan</div>
+              <div class="step-detail">Workforce planning, scenario modeling</div>
+            </li>
+            <li>
+              <div class="step-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"></circle><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M19 8v6M16 11h6"></path></svg></div>
+              <div class="step-name">Hire</div>
+              <div class="step-detail">Funnels, time-to-fill, offer acceptance</div>
+            </li>
+            <li>
+              <div class="step-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg></div>
+              <div class="step-name">Pay</div>
+              <div class="step-detail">Equity analyses, market pricing</div>
+            </li>
+            <li>
+              <div class="step-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7l-8.5 8.5-5-5L2 17M16 7h6v6"></path></svg></div>
+              <div class="step-name">Grow &amp; move</div>
+              <div class="step-detail">Development, mobility, promotion paths</div>
+            </li>
+            <li>
+              <div class="step-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg></div>
+              <div class="step-name">Engage</div>
+              <div class="step-detail">Sentiment and feedback analyses</div>
+            </li>
+            <li>
+              <div class="step-icon"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path></svg></div>
+              <div class="step-name">Exit</div>
+              <div class="step-detail">Attrition analyses</div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="section work-tools">
+        <div class="how">
+          <h2>How I work</h2>
+          <div class="how-block">
+            <p class="how-title">Start with the question</p>
+            <p>Turn an ambiguous ask from a leader into a structured analysis and a clear recommendation.</p>
+          </div>
+          <div class="how-block">
+            <p class="how-title">Code computes. AI articulates. People review and decide.</p>
+            <ul class="principles">
+              <li>
+                <div class="principle-icon compute"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"></path></svg></div>
+                <div><div class="principle-name">Compute</div><p>Code produces every output, from metrics to model results, through tested logic that runs the same way every time.</p></div>
+              </li>
+              <li>
+                <div class="principle-icon articulate"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg></div>
+                <div><div class="principle-name">Articulate, with AI skills</div><p>Skills turn results into readable explanations and bring in context such as definitions, methods and caveats. They never invent a number.</p></div>
+              </li>
+              <li>
+                <div class="principle-icon decide"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"></path></svg></div>
+                <div><div class="principle-name">Review &amp; decide</div><p>People frame the question, add business context, review the output and make every call. AI informs; it doesn't decide.</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="tools">
+          <h2>Toolbox</h2>
+          <div class="tools-card">
+            <table>
+              <caption class="visually-hidden">Tools and methods by area. Highlighted tools are in use or planned in the People data platform.</caption>
+              <tbody>
+                <tr><th scope="row">HR systems</th><td><div class="chips"><span class="chip">Workday</span><span class="chip">SuccessFactors</span><span class="chip">iCIMS</span></div></td></tr>
+                <tr><th scope="row">Languages</th><td><div class="chips"><span class="chip in-use">SQL</span><span class="chip in-use">Python</span><span class="chip">R</span><span class="chip">Spark</span></div></td></tr>
+                <tr><th scope="row">Analytical methods</th><td><div class="chips"><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">Hypothesis testing</span><span class="chip">Factor analysis</span><span class="chip">Network analysis</span><span class="chip">Text analysis</span></div></td></tr>
+                <tr><th scope="row">Warehouses</th><td><div class="chips"><span class="chip in-use">BigQuery</span><span class="chip">Snowflake</span><span class="chip">SQL Server</span><span class="chip">Postgres</span></div></td></tr>
+                <tr><th scope="row">Data engineering</th><td><div class="chips"><span class="chip in-use">Dimensional modeling</span><span class="chip planned">Slowly changing dimensions</span><span class="chip in-use">dbt</span><span class="chip planned">Fivetran</span><span class="chip planned">Row-level and column-level security</span></div></td></tr>
+                <tr><th scope="row">BI</th><td><div class="chips"><span class="chip">Looker</span><span class="chip">Tableau</span><span class="chip">Power BI</span></div></td></tr>
+                <tr><th scope="row">AI</th><td><div class="chips"><span class="chip in-use">Claude Code</span><span class="chip">Claude skills</span><span class="chip">Prompt-to-response workflows</span></div></td></tr>
+              </tbody>
+            </table>
+            <div class="tools-legend"><span>People data platform:</span><span class="chip in-use">In use</span><span class="chip planned">Planned</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <h2 id="projects-title">Projects</h2>
+        <p class="section-lede">Public work on public or synthetic data, built in releases.</p>
+        <article class="project-card">
+          <div class="project-head">
+            <h3 class="project-name"><a href="/data-engineering/">People data platform</a></h3>
+            <span class="project-status">● v1 built</span>
+          </div>
+          <p>Real job postings serve as requisitions, with a synthetic workforce to be generated on top, so the full employee lifecycle can be modeled and tested end to end.</p>
+          <div class="flow">
+            <div class="flow-step"><div class="flow-label">SOURCE</div><div class="flow-name">USAJOBS postings</div><div class="flow-state live">● 327,739 loaded</div></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><div class="flow-label">INGEST</div><div class="flow-name">Python → BigQuery</div><div class="flow-state live">● live</div></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><div class="flow-label">MODEL</div><div class="flow-name">dbt star schema</div><div class="flow-state live">● 131 data tests</div></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step planned"><div class="flow-label">ANSWER</div><div class="flow-name">HR assistant</div><div class="flow-state planned">● planned</div></div>
+          </div>
+          <div class="project-links">
+            <a class="button primary" href="/data-engineering/">Read the v1 write-up <span aria-hidden="true">→</span></a>
+            <a class="button" href="https://github.com/le-code-damour/people-data-platform">View the code on GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+        <p class="project-more">Next release: a synthetic workforce on the real requisitions, with recruiting funnel and workforce metrics.</p>
+      </section>
+    </main>
+
+  </div>
+  <footer class="site-footer">
+    <div class="wrap">
+      <span>© 2026 Chris D'Amour</span>
+      <span class="footer-links"><a href="https://github.com/le-code-damour">GitHub</a><a href="https://www.linkedin.com/in/chris-d-amour-5811bb4/">LinkedIn</a></span>
     </div>
-  </main>
-
-  <footer>
-    <span class="counter">You are visitor <b>000042</b></span>
-    <span>Best viewed at 800&times;600 &middot; <a href="https://github.com/le-code-damour">GitHub</a></span>
   </footer>
 </body>
 </html>

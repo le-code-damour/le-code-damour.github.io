@@ -1,0 +1,68 @@
+/* Shared styles for chrisdamour.com: tokens, base type, header and footer. */
+:root {
+  color-scheme: dark;
+  --ground: #0e1217;
+  --panel: #141a22;
+  --border: #243041;
+  --border-strong: #2c3a4f;
+  --divider: #1f2834;
+  --ink: #e8ecf0;
+  --ink-soft: #c4ccd6;
+  --body-muted: #b4bdc9;
+  --muted: #9aa4b2;
+  --faint: #8b98aa;
+  --teal: #6cc4d2;
+  --amber: #f2b84b;
+  --purple: #b49cf0;
+  --pink: #ef8fb3;
+  --green: #5fd38d;
+  --on-color: #0b1015;
+  --font-head: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+}
+a { color: var(--teal); }
+a:hover { color: #9fe0ea; }
+a:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+h1, h2 { font-family: var(--font-head); letter-spacing: -0.01em; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 600px) { .wrap { padding: 0 20px; } }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Header */
+.site-header { display: flex; justify-content: flex-end; align-items: center; gap: 16px; padding: 28px 0; }
+.site-header .home-link { margin-right: auto; font-family: var(--font-head); font-weight: 600; font-size: 17px; color: var(--ink); text-decoration: none; }
+.site-header .home-link:hover { color: var(--teal); }
+.site-nav { display: flex; gap: 28px; flex-wrap: wrap; font-size: 15px; }
+.site-nav a { color: var(--ink-soft); text-decoration: none; }
+.site-nav a:hover { color: var(--ink); }
+@media (max-width: 480px) { .site-nav { gap: 18px; } }
+
+/* Buttons and chips */
+.button {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 18px;
+  border: 1px solid var(--border-strong); border-radius: 10px; color: var(--ink);
+  text-decoration: none; font-size: 15px; font-weight: 600;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.button:hover { color: var(--ink); border-color: var(--teal); }
+.button.primary { background: var(--teal); border-color: var(--teal); color: var(--on-color); }
+.button.primary:hover { background: #8ad3de; color: var(--on-color); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--body-muted); font-size: 14px; line-height: 1.5; }
+
+/* Footer */
+.site-footer { border-top: 1px solid var(--divider); }
+.site-footer .wrap { padding-top: 24px; padding-bottom: 24px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 14px; color: var(--muted); }
+.footer-links { display: flex; gap: 20px; }
