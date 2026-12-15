@@ -147,11 +147,11 @@
     .project-status { font-family: var(--font-mono); font-size: 12px; color: var(--green); }
     .project-card > p { margin: 6px 0 20px; color: var(--body-muted); font-size: 15px; max-width: 720px; }
     .flow { display: flex; align-items: stretch; }
-    .flow-step { flex: 1 1 0; border: 1px solid var(--border-strong); border-radius: 10px; padding: 12px 14px; }
+    .flow-step { flex: 1 1 0; display: flex; flex-direction: column; border: 1px solid var(--border-strong); border-radius: 10px; padding: 12px 14px; }
     .flow-step.planned { border-style: dashed; }
     .flow-label { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
     .flow-name { font-weight: 600; font-size: 15px; }
-    .flow-state { font-family: var(--font-mono); font-size: 12px; }
+    .flow-state { margin-top: auto; padding-top: 2px; font-family: var(--font-mono); font-size: 12px; }
     .flow-state.live { color: var(--green); }
     .flow-state.next { color: var(--amber); }
     .flow-state.planned { color: var(--faint); }
@@ -182,7 +182,7 @@
               <h1 id="name">Chris D'Amour</h1>
               <p class="tagline">People Analytics and Engineering</p>
             </div>
-            <p class="intro">I'm a people analytics leader grounded in HR business partnering. I help executives and senior leaders turn ambiguous questions into clear analyses, insight products and recommendations, and I engineer the data foundations behind them: dimensional models, pipelines and self-service data products that turn raw HR data into trusted insight. I work closely with leaders, HR teams and engineers.</p>
+            <p class="intro">I'm a people analytics leader and data engineer grounded in HR business partnering. I help executives and senior leaders turn ambiguous questions into clear analyses, insight products and recommendations, and I engineer the data foundations behind them: dimensional models, pipelines and self-service data products that turn raw HR data into trusted insight. I work closely with leaders, HR teams and engineers.</p>
             <p class="education"><span class="label">EDUCATION</span><span>M.S., Data Science · MBA, Finance</span><span>B.S., Business Management &amp; Human Resources</span></p>
             <div class="cta-slot">
               <a class="cta" href="#projects"><span class="cta-tag">NOW BUILDING</span>People data platform<span class="cta-arrow" aria-hidden="true">→</span></a>
@@ -338,7 +338,7 @@
               <tbody>
                 <tr><th scope="row">HR systems</th><td><div class="chips"><span class="chip">Workday</span><span class="chip">SuccessFactors</span><span class="chip">iCIMS</span></div></td></tr>
                 <tr><th scope="row">Languages</th><td><div class="chips"><span class="chip in-use">SQL</span><span class="chip in-use">Python</span><span class="chip">R</span><span class="chip">Spark</span></div></td></tr>
-                <tr><th scope="row">Analytical methods</th><td><div class="chips"><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">Hypothesis testing</span><span class="chip">Factor analysis</span><span class="chip">Network analysis</span><span class="chip">Text analysis</span></div></td></tr>
+                <tr><th scope="row">Analytical methods</th><td><div class="chips"><span class="chip">Machine learning</span><span class="chip">Regression</span><span class="chip">Classification</span><span class="chip">Hypothesis testing</span><span class="chip">Network analysis</span><span class="chip">Text analysis</span></div></td></tr>
                 <tr><th scope="row">Warehouses</th><td><div class="chips"><span class="chip in-use">BigQuery</span><span class="chip">Snowflake</span><span class="chip">SQL Server</span><span class="chip">Postgres</span></div></td></tr>
                 <tr><th scope="row">Data engineering</th><td><div class="chips"><span class="chip in-use">Dimensional modeling</span><span class="chip planned">Slowly changing dimensions</span><span class="chip in-use">dbt</span><span class="chip planned">Fivetran</span><span class="chip planned">Row-level and column-level security</span></div></td></tr>
                 <tr><th scope="row">BI</th><td><div class="chips"><span class="chip">Looker</span><span class="chip">Tableau</span><span class="chip">Power BI</span></div></td></tr>
@@ -360,13 +360,13 @@
           </div>
           <p>Real job postings serve as requisitions, with a synthetic workforce to be generated on top, so the full employee lifecycle can be modeled and tested end to end.</p>
           <div class="flow">
-            <div class="flow-step"><div class="flow-label">SOURCE</div><div class="flow-name">USAJOBS postings</div><div class="flow-state live">● 327,739 loaded</div></div>
+            <div class="flow-step"><div class="flow-label">SOURCE</div><div class="flow-name">USAJOBS postings</div><div class="flow-state live">● data loaded</div></div>
             <div class="flow-arrow" aria-hidden="true">→</div>
             <div class="flow-step"><div class="flow-label">INGEST</div><div class="flow-name">Python → BigQuery</div><div class="flow-state live">● built</div></div>
             <div class="flow-arrow" aria-hidden="true">→</div>
             <div class="flow-step"><div class="flow-label">MODEL</div><div class="flow-name">dbt star schema</div><div class="flow-state live">● 131 data tests</div></div>
             <div class="flow-arrow" aria-hidden="true">→</div>
-            <div class="flow-step planned"><div class="flow-label">ANSWER</div><div class="flow-name">HR assistant</div><div class="flow-state planned">● planned</div></div>
+            <div class="flow-step planned"><div class="flow-label">ANSWER</div><div class="flow-name">AI responses from certified metrics</div><div class="flow-state planned">● planned</div></div>
           </div>
           <div class="project-links">
             <a class="button primary" href="/data-engineering/">Read the v1 write-up <span aria-hidden="true">→</span></a>
