@@ -93,7 +93,7 @@
       <ul class="stats" aria-label="Project at a glance">
         <li><b>327,739</b><span>Navy job postings loaded, 2017–2026</span></li>
         <li><b>37,895</b><span>requisitions for the fictional company</span></li>
-        <li><b>131</b><span>automated data tests</span></li>
+        <li><b>133</b><span>automated data tests</span></li>
         <li><b>96%</b><span>less data scanned by a one-quarter query, from partitioning</span></li>
       </ul>
 
@@ -158,8 +158,8 @@
       <section aria-labelledby="quality">
         <h2 id="quality">Quality and automation</h2>
         <ul class="checks">
-          <li>131 dbt data tests, including reconciliations that prove no requisition is dropped or duplicated between layers.</li>
-          <li>Checks on every push with GitHub Actions: linting, Python tests and dbt project validation.</li>
+          <li>133 dbt data tests, including reconciliations that prove no requisition is dropped or duplicated between layers, plus a unit test that checks the openings and pay logic against made-up postings.</li>
+          <li>Checks on every push with GitHub Actions: linting, strict type checking, Python tests and dbt project validation.</li>
           <li>The model lineage and entity-relationship diagrams in the repository are generated from the dbt project, and the checks fail if they're out of date.</li>
           <li>No credentials in the code: local runs use Google Cloud application default credentials.</li>
         </ul>
