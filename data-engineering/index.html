@@ -23,8 +23,8 @@
   <link rel="stylesheet" href="/assets/site.css">
   <style>
     .article { max-width: 760px; padding: 24px 0 72px; }
-    .eyebrow { margin: 0 0 12px; font-family: var(--font-mono); font-size: 12.5px; letter-spacing: 0.06em; color: var(--teal); }
-    .eyebrow .status { color: var(--green); }
+    .eyebrow { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 12px; font-size: 15px; font-weight: 500; color: var(--muted); }
+    .eyebrow .status { font-family: var(--font-mono); font-size: 12.5px; font-weight: 400; color: var(--green); }
     .article h1 { margin: 0 0 16px; font-size: clamp(34px, 5vw, 48px); font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; }
     .lede { margin: 0; font-size: 18px; color: var(--ink-soft); }
     .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
@@ -43,7 +43,7 @@
 
     .kinds { display: grid; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; }
     .kinds li { display: flex; gap: 14px; align-items: baseline; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; }
-    .kind { flex: 0 0 104px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; }
+    .kind { flex: 0 0 96px; font-size: 15px; font-weight: 600; }
     .kind.real { color: var(--green); }
     .kind.synthetic { color: var(--amber); }
     .kind.fictional { color: var(--purple); }
@@ -58,7 +58,7 @@
       position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%;
       background: var(--ground); border: 2px solid var(--teal); color: var(--teal);
       display: flex; align-items: center; justify-content: center;
-      font-family: var(--font-mono); font-size: 14px; font-weight: 500;
+      font-family: var(--font-head); font-size: 15px; font-weight: 600;
     }
     .pipeline strong { display: block; padding-top: 6px; color: var(--ink); font-weight: 600; }
     .pipeline span { display: block; margin-top: 2px; font-size: 15px; color: var(--body-muted); }
@@ -69,7 +69,7 @@
     .table-card th, .table-card td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--divider); }
     .table-card th:last-child, .table-card td:last-child { padding-right: 0; }
     .table-card tr:last-child td { border-bottom: 0; }
-    .table-card thead th { font-family: var(--font-mono); font-size: 12px; font-weight: 500; letter-spacing: 0.06em; color: var(--faint); text-transform: uppercase; }
+    .table-card thead th { font-size: 13px; font-weight: 600; color: var(--faint); }
     .table-card td:first-child { color: var(--ink); font-weight: 500; min-width: 140px; }
     .table-card td { color: var(--body-muted); }
 
@@ -93,7 +93,7 @@
     </header>
 
     <main class="article">
-      <p class="eyebrow">DATA ENGINEERING · PROJECT 1 · <span class="status">● v1 BUILT</span></p>
+      <p class="eyebrow"><span>Project 1: Data engineering</span><span class="status">● v1 built</span></p>
       <h1>A people data platform on BigQuery and dbt</h1>
       <p class="lede">Real federal job postings, loaded from a public API into BigQuery and modeled with dbt as the requisitions of a fictional defense engineering company. Version 1 covers ingestion, mapping and a tested requisition star schema; a synthetic workforce comes next.</p>
 
@@ -113,9 +113,9 @@
         <h2 id="why">Why this project</h2>
         <p>People data is hard to share: real HR records are private, and the public datasets are small or overused. I wanted a project with real volume, real mess and real history, so I used something that is public: every job announcement the federal government has posted to USAJOBS. Postings are real; nothing about any real person is used.</p>
         <ul class="kinds">
-          <li><span class="kind real">REAL</span><span>Job postings from the USAJOBS Historic JOA API.</span></li>
-          <li><span class="kind synthetic">SYNTHETIC</span><span>Next release: candidates, applications, hires, employees and their careers.</span></li>
-          <li><span class="kind fictional">FICTIONAL</span><span>The company. Four Department of the Navy commands become its business units: Ship Systems, Information Systems, Strategic Programs and Research.</span></li>
+          <li><span class="kind real">Real</span><span>Job postings from the USAJOBS Historic JOA API.</span></li>
+          <li><span class="kind synthetic">Synthetic</span><span>Next release: candidates, applications, hires, employees and their careers.</span></li>
+          <li><span class="kind fictional">Fictional</span><span>The company. Four Department of the Navy commands become its business units: Ship Systems, Information Systems, Strategic Programs and Research.</span></li>
         </ul>
       </section>
 
